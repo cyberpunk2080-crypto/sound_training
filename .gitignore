@@ -1,0 +1,30 @@
+# Datasets & audio (do NOT commit large data)
+data/raw/
+data/dataset/
+*.wav
+*.flac
+*.mp3
+*.ogg
+
+# Model weights / checkpoints (download separately, never commit)
+pretrained_models/
+output/
+runs/
+*.pth
+*.pth.tar
+*.ckpt
+*.onnx
+
+# Cloned upstream CosyVoice repo (kept out of this repo)
+CosyVoice/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

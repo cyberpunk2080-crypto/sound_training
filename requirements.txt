@@ -1,0 +1,29 @@
+# ============================================================================
+# Realtime Chinese voice-cloning TTS — CosyVoice 2 (0.5B) stack
+# Python 3.10 required (CosyVoice pins 3.10). NEEDS a CUDA GPU at runtime.
+# ============================================================================
+#
+# The CosyVoice model code itself comes from cloning the upstream repo (see
+# scripts/setup.md) and installing ITS requirements.txt. The packages below are
+# the EXTRA deps used by the helper scripts in this repo.
+#
+# ---- PyTorch: install the build matching YOUR CUDA, e.g.:
+#        pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#      (left unpinned so it doesn't override your CUDA build)
+torch>=2.1
+torchaudio>=2.1
+
+# ---- Model weight download (use either; ModelScope is fastest in CN) ----
+modelscope>=1.20
+huggingface_hub>=0.25
+
+# ---- Reference-audio preprocessing ----
+librosa>=0.10.0
+soundfile>=0.12.0
+numpy
+
+# ---- Optional: WebSocket realtime server + local mic/playback demo ----
+fastapi>=0.110
+uvicorn>=0.29
+websockets>=12.0
+sounddevice>=0.4.6   # mic capture / speaker playback in serve_ws.py demo
